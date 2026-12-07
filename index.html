@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Fidelity — CRM</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="app">
+  <!-- Écran de configuration Supabase (première ouverture) -->
+  <section id="setup-screen" class="screen hidden">
+    <div class="card setup-card">
+      <div class="brand"><span class="brand-mark">MF</span><div><h1>My Fidelity — CRM</h1><p>Configuration de la base de données</p></div></div>
+      <p>Le CRM lit ses données dans ton projet Supabase. Colle ici l'URL du projet et sa clé publishable (anon) — celle qui commence par <code>sb_publishable_</code>. Elles restent dans ton navigateur, jamais dans le dépôt.</p>
+      <p class="hint">Pas encore de projet ? Crée un projet Supabase gratuit, puis exécute <code>supabase/migrations/001_crm.sql</code> et <code>supabase/seed.sql</code> dans son éditeur SQL. Détail dans le README du dépôt.</p>
+      <label>URL du projet Supabase<input id="setup-url" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off"></label>
+      <label>Clé publishable (anon)<input id="setup-key" type="text" placeholder="sb_publishable_..." autocomplete="off"></label>
+      <p id="setup-error" class="error hidden"></p>
+      <button id="setup-save" class="btn primary">Connecter la base</button>
+    </div>
+  </section>
+
+  <!-- Écran de connexion -->
+  <section id="auth-screen" class="screen hidden">
+    <div class="card setup-card">
+      <div class="brand"><span class="brand-mark">MF</span><div><h1>My Fidelity — CRM</h1><p>Connexion</p></div></div>
+      <label>Courriel<input id="auth-email" type="email" placeholder="vous@exemple.com" autocomplete="email"></label>
+      <label>Mot de passe<input id="auth-password" type="password" placeholder="••••••••" autocomplete="current-password"></label>
+      <p id="auth-error" class="error hidden"></p>
+      <button id="auth-login" class="btn primary">Se connecter</button>
+      <button id="auth-signup" class="btn ghost">Créer mon compte (premier utilisateur = propriétaire superadmin)</button>
+      <p class="hint">La première personne qui crée un compte devient propriétaire superadmin. Les autres membres sont invités depuis la section Admin.</p>
+      <button id="auth-change-config" class="btn link">Changer de base Supabase</button>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div id="main" class="hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">MF</span><div><strong>My Fidelity</strong><span>CRM de pilotage</span></div></div>
+      <nav id="nav">
+        <button data-view="dashboard" class="active">Tableau de bord</button>
+        <button data-view="pipeline">Tunnel de vente</button>
+        <button data-view="prospects">Prospects</button>
+        <button data-view="revenue">Revenus</button>
+        <button data-view="relations">Relations</button>
+        <button data-view="admin">Admin</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="me-box"></div>
+        <button id="logout" class="btn ghost small">Se déconnecter</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="topbar"><h2 id="view-title">Tableau de bord</h2><span id="sync-state" class="sync">Base connectée</span></header>
+      <section id="view-dashboard" class="view"></section>
+      <section id="view-pipeline" class="view hidden"></section>
+      <section id="view-prospects" class="view hidden"></section>
+      <section id="view-revenue" class="view hidden"></section>
+      <section id="view-relations" class="view hidden"></section>
+      <section id="view-admin" class="view hidden"></section>
+    </main>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
